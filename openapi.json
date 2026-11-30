@@ -11769,7 +11769,7 @@
                     "positionChange": {
                       "type": "number",
                       "nullable": true,
-                      "description": "Change of the position against the start date, or null."
+                      "description": "Change of the position against the start date (positive is worse), or null. For a domain that dropped out (isPlaceholder), its start-date position."
                     },
                     "frequencyChange": {
                       "type": "number",
