@@ -10432,8 +10432,13 @@
           "url": {
             "nullable": true,
             "type": "string",
-            "description": "Result URL (IDN-decoded).",
+            "description": "Result URL (IDN-decoded), the address to read for a result. When Google hid the link of an organic result or of one of its sitelinks behind its own redirect and the redirect was not followed, it is only the site's address with no path, such as `https://en.wikipedia.org`, and `url_host_only` is true. Null when the SERP named no address at all.",
             "example": "https://en.wikipedia.org/wiki/Monitoring"
+          },
+          "url_host_only": {
+            "type": "boolean",
+            "description": "Present and true when `url` is only the site's address (scheme and host, no path), because Google hid the link behind its own redirect and it was not followed: the result belongs to that site, but its exact page is unknown. Absent otherwise. Set on organic results and on their sitelinks (`INDENTED` entries in `items`), whose redirects are never followed.",
+            "example": true
           },
           "title": {
             "nullable": true,
