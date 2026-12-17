@@ -572,7 +572,7 @@
           {
             "name": "page",
             "in": "query",
-            "description": "page, default 0",
+            "description": "SERP page, counted from 0 (the default). Google shows 3 pages of results: from `page=3` on, a lookup comes back with empty `items` and is not charged.",
             "required": false,
             "schema": {
               "type": "integer",
@@ -1594,7 +1594,7 @@
           },
           {
             "name": "serp_count",
-            "description": "Number of SERP pages to reparse (1-10), from `page` on. Defaults to 1. The pages stop at the tenth.",
+            "description": "Number of SERP pages to reparse (1-10), from `page` on. Defaults to 1. The pages stop at the tenth. Google shows 3 pages of results now: the pages after the third come back with empty `items` and are not charged.",
             "in": "query",
             "required": false,
             "schema": {
@@ -11031,6 +11031,14 @@
               }
             }
           },
+          "rank_depth_history": {
+            "type": "object",
+            "description": "How many results the check of each day (YYYY-MM-DD) of the range read, or null without a check: 30 since 2026-12-16, 100 before. A URL that is not found on a day is below this depth: 31+ or 101+.",
+            "additionalProperties": {
+              "type": "integer",
+              "nullable": true
+            }
+          },
           "search_volume": {
             "type": "integer",
             "description": "Search volume on the end date.",
@@ -11098,7 +11106,7 @@
           },
           "rank_change": {
             "type": "number",
-            "description": "Rank change against the previous period.",
+            "description": "Rank change against the previous period. When a check did not find the domain, both ranks are capped right below the depth it read (`rank_depth`): 12 to 31+ is 19, 45 to 31+ is 0.",
             "nullable": true
           },
           "search_volume": {
@@ -11213,6 +11221,27 @@
                 "type": "integer",
                 "description": "Best rank.",
                 "nullable": true
+              }
+            }
+          },
+          "rank_depth": {
+            "type": "object",
+            "description": "How many results the checks behind the ranks read: 30 since 2026-12-16, when Google stopped showing more to signed-out visitors, 100 before and on a day without a check. A rank that was not found (101 in `rank.last` and `rank.avg`, -1 in `rank.best` and `rank_history`) is below this depth: 31+ or 101+.",
+            "properties": {
+              "last": {
+                "type": "integer",
+                "description": "Depth of the check behind `rank.last`."
+              },
+              "best": {
+                "type": "integer",
+                "description": "Depth of the shallowest check in the range, for `rank.best` and `rank.avg`."
+              },
+              "history": {
+                "type": "array",
+                "description": "Depth of the check behind each `rank_history` entry.",
+                "items": {
+                  "type": "integer"
+                }
               }
             }
           },
